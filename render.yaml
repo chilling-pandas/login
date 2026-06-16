@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: secure-login-system
+    env: docker
+    dockerfilePath: Dockerfile
+    plan: free
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000
+      - key: CLIENT_ORIGIN
+        value: '*'
+      - key: EXPOSE_RESET_TOKEN
+        value: 'false'
+    disk:
+      name: sqlite-data
+      mountPath: /app/server/data
+      sizeGB: 1
